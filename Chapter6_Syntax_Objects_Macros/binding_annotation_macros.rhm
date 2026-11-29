@@ -1,0 +1,30 @@
+#lang rhombus
+
+import:
+  rhombus/meta open
+
+bind.macro '$$$ $n':
+  '$n :: Number'
+
+def $$$salary = 100.0
+salary
+
+use_static
+
+class Posn(x, y)
+
+annot.macro 'PosnOfList($x, $y)': 'List.of(Posn.of($x, $y))'
+fun nth_x(ps :~ PosnOfList(Flonum, Flonum), n, scale :: Flonum):
+  ps[n].x * scale
+
+annot PersonList:
+  List.of(matching({"name": (_ :: String),
+                    "location": (_ :: Posn)}))
+
+def players :: PersonList:
+  [{"name": "alice", "location": Posn(1, 2)},
+   {"name": "bob", "location": Posn(3, 4)}]
+
+annot.macro 'ListOf($ann ...)':
+  'matching([_ :: ($ann ...), $('...')])'
+

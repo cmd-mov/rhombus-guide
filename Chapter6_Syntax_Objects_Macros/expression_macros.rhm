@@ -1,0 +1,59 @@
+#lang rhombus
+
+import:
+  rhombus/meta open
+
+expr.macro 'thunk: $(body :: Block)':
+  'fun () $body'
+
+thunk: 1 + "oops"
+
+(thunk: 1 + 3)()
+
+macro 'thunk2: $(body :: Block)':
+  'fun () $body'
+
+(thunk2: 4 + 2)()
+
+macro '$left no_fail':
+  'try:
+     $left
+     ~catch _: #false'
+
+"hello" no_fail
+(3 + "this") no_fail
+math.sqrt("hi there") no_fail || "undefined"
+
+macro '$left no_fail2':
+  ~weaker_than: /
+  'try:
+     $left
+     ~catch _: #false'
+
+1/0 no_fail2
+
+macro '$left +<= $right':
+  '$right + $left'
+1 +<= 2
+
+macro '$left is_name $(name :: Identifier)':
+  ~stronger_than: ~other
+  '$left == #'$name'
+
+#'apple is_name apple
+#'banana is_name apple || #'banana is_name banana
+
+expr.macro '$left no_fail3 $tail ...':
+  values('try: $left; ~catch _: #false', '$tail ...')
+
+(1 + 3) no_fail3 || "this"
+
+macro '$left EOM $()':
+  ~weaker_than: ~other
+  '$left'
+1 + 2 EOM
+
+expr.macro '$left no_fail4 $(tail :: Term) ... $()':
+  values('try: $left; ~catch _: #false', '$tail ...')
+
+0 no_fail4 no_fail4 no_fail4 no_fail4 no_fail4 no_fail4 no_fail4

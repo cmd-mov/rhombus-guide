@@ -1,0 +1,45 @@
+#lang rhombus
+
+import:
+  rhombus/meta open
+
+class Sandwich(ingredient):
+  nonfinal
+  internal _Sandwich
+  constructor (ingredient, ...):
+    super([ingredient, ...])
+  binding 'Sandwich($ingredient, ...)':
+    '_Sandwich([$ingredient, ...])'
+  annotation 'Sandwich':
+    '_Sandwich'
+  annot.macro 'of($ingredient)':
+    '_Sandwich.of(List.of($ingredient))'
+  export:
+    of
+
+def blt = Sandwich("bacon", "lettuce", "tomato")
+def Sandwich(top, _, _) = blt
+top
+blt is_a Sandwich
+blt is_a Sandwich.of(Number)
+
+class Sub(inches):
+  extends Sandwich
+  internal _Sub
+  constructor (~inches: inches, ingredient, ...):
+    super(ingredient, ...)(inches)
+  binding 'Sub($pre, ..., ~inches: $inches, $post, ...)':
+    'Sandwich($pre, ..., $post, ...) && _Sub($inches)'
+  annotation 'Sub':
+    '_Sub'
+  annot.macro 'of($ingredient)':
+    '_Sub && Sandwich.of($ingredient)'
+  export:
+    of
+
+def blt2 = Sub("bacon", "lettuce", "tomato", ~inches: 6)
+def Sub(~inches: len, stuff, ...) = blt2
+len
+[stuff, ...]
+blt2 is_a Sub.of(String)
+Sandwich("pb", "j") is_a Sub.of(String)
