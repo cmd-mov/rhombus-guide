@@ -1,0 +1,24 @@
+#lang rhombus
+
+fun is_even(x):
+  x mod 2 == 0
+fun f(x :: Int && satisfying(is_even)):
+  x / 2
+f(10)
+//f(9)
+
+fun add(~from: from :: Any.of(#'left, #'right), n, ...):
+  if from == #'left
+  | math.sum(n, ...)
+  | math.sum(& [n, ...].reverse())
+add(~from: #'left, 0.1, 0.9, 9.007199254740998e15)
+add(~from: #'right, 0.1, 0.9, 9.007199254740998e15)
+
+fun add_more(a,
+             b :: satisfying(block:
+                               println("getting predicate")
+                               fun (b): b < a),
+             ...):
+  math.sum(a, b, ...)
+add_more(10,2,3)
+//add_more(1,2,3)

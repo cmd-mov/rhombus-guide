@@ -1,0 +1,31 @@
+#lang rhombus
+
+annot AscendingIntList:
+  converting(fun (ints :: List.of(Int)) :: List:
+               ints.sort())
+[3, 1, 2] :: AscendingIntList
+fun descending(ints :: AscendingIntList):
+  ints.reverse()
+descending([1, 4, 0, 3, 2])
+[[1, 0], [4, 3, 2]] :: List.of(AscendingIntList)
+
+annot UTF8BytesAsString_oops:
+  converting(fun (s :: Bytes):
+               Bytes.utf8_string(s))
+#"\316\273" :: UTF8BytesAsString_oops
+// #"\316" is_a UTF8BytesAsString_oops
+
+annot MaybeUTF8BytesAsString:
+  converting(fun (s :: Bytes):
+               try:
+                 Bytes.utf8_string(s)
+                 ~catch _: #false)
+#"\316\273" :: MaybeUTF8BytesAsString
+#"\316" :: MaybeUTF8BytesAsString
+
+annot UTF8BytesAsString:
+  converting(fun (str :: (MaybeUTF8BytesAsString && String)):
+               str)
+#"\316\273" :: UTF8BytesAsString
+#"\316" is_a UTF8BytesAsString
+#"\316" :: UTF8BytesAsString

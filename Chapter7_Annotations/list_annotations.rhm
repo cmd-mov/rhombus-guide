@@ -1,0 +1,35 @@
+#lang rhombus
+
+[1, "two", #'three] is_a List
+[1, "two", #'three] is_a List.of(String)
+["1", "two", "three"] is_a List.of(String)
+
+[1, "two"] is_a matching([_ :: Int, _ :: String])
+[1, "two"] is_a List.tuple_of[Int, String]
+[1, "two"] is_a [Int, String]
+["two", 1] is_a [Int, String]
+
+["1", "two"] is_a List.of(String)
+["1", "two"] is_a [String,...]
+[1, "two", "three"] is_a [Int, String, ...]
+
+use_static
+fun enumerated(s :: String, ...) :~ [[Int, String], ...]:
+  for List (s in [s, ...],
+            i in 0 ..):
+    [i, s]
+def strs = enumerated("a", "bb", "cccc")
+strs
+def [[i0, str0], [i1, str1], [i2, str2]] = strs
+str0.length()
+str2.length()
+
+class Posn(x, y):
+  nonfinal
+class Posn3D(z):
+  extends Posn
+def pp && [p0, p1, p2] = [Posn(1, 2), Posn3D(4, 5, 6), Posn(7, 8)]
+p0.x
+p1.z
+pp[1].x
+pp[1].z

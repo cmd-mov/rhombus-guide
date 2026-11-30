@@ -1,0 +1,26 @@
+#lang rhombus
+
+fun label (x :: Number || String):
+  "figure " +& x
+label(3)
+label("1A")
+
+class Posn(x, y):
+  nonfinal
+class Posn3D(z):
+  extends Posn
+class ColorPosn(hue, alpha):
+  extends Posn
+fun f(p :: Posn3D || ColorPosn):
+  use_static
+  p.x
+f(Posn3D(1, 2, 3))
+f(ColorPosn(10, 20, "red", 1.0))
+
+fun label2(x :: Indexable && Appendable):
+  use_static
+  if x[0]
+  | x ++ x
+  | x
+label2("apple")
+label2([#false, 2, 3])

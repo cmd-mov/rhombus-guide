@@ -1,0 +1,5 @@
+#lang rhombus
+
+annot EvenInt = Int && satisfying(fun (x): x mod 2 == 0)
+10 :: EvenInt
+9 :: EvenInt

@@ -1,0 +1,30 @@
+#lang rhombus
+
+fun name(first :: String, last :: String || False):
+  first ++ (if last | " " ++ last | "")
+name("Homer", "Simpson")
+name("Stu", #false)
+
+fun name(first :: String, last :: maybe(String)):
+  use_static
+  first ++ (if last | " " ++ (last!!) | "")
+name2("Homer", "Simpson")
+name2("Stu", #false)
+
+fun len(str :: maybe(String)) :: Int:
+  use_static
+  str?.length() || 0
+len("apple")
+len(#false)
+
+fun len2(str :: maybe(String)) :: Int:
+  use_static
+  (str || "").length()
+len2("apple")
+len2(#false)
+
+fun ms(name :: maybe(String)) :: maybe(String):
+  use_static
+  (name && "Ms. ")?.append(name)
+ms("Smith")
+ms(#false)
