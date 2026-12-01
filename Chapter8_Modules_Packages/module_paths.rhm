@@ -1,0 +1,29 @@
+#lang rhombus
+
+import:
+  rhombus/measure
+ 
+measure.cpu_milliseconds()
+
+import:
+  lib("racket/math.rkt") as rkt_math
+ 
+rkt_math.pi 
+
+module zoo ~lang rhombus:
+  module monkey_house ~lang rhombus:
+    export:
+      monkey
+    def monkey = "Curious George"
+  module crocodile_house ~lang rhombus:
+    import:
+      parent!monkey_house open
+    export:
+      dinner
+    def dinner = monkey
+ 
+import self!zoo!crocodile_house open
+dinner
+ 
+import self!zoo!monkey_house open
+monkey

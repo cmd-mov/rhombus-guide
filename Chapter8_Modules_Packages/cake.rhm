@@ -1,0 +1,14 @@
+#lang rhombus
+ 
+export:
+  print_cake
+ 
+// draws a cake with `n` candles
+fun print_cake(n :: Int):
+  layer("   ", n, Char".", "   ")
+  layer(" .-", n, Char"|", "-. ")
+  layer(" | ", n, Char" ", " | ")
+  layer("---", n, Char"-", "---")
+ 
+fun layer(pre, n, ch, post):
+  println(pre ++ String.make(n, ch) ++ post)

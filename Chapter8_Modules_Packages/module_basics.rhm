@@ -1,0 +1,6 @@
+#lang rhombus
+
+import:
+  rhombus/date
+
+println("Today is " +& date.Date.now())

@@ -1,0 +1,38 @@
+#lang rhombus
+module cake ~lang rhombus:
+  export:
+    print_cake
+
+  fun print_cake(n :: Int):
+    show("   ", n, Char".", "   ")
+    show(" .-", n, Char"|", "-. ")
+    show(" | ", n, Char" ", " | ")
+    show("---", n, Char"-", "---")
+ 
+  fun show(pre, n, ch, post):
+    println(pre ++ String.make(n, ch) ++ post)
+
+module hi ~lang rhombus:
+  println("Hello")
+
+import self!cake open
+print_cake(3)
+
+import self!hi 
+//import self!hi
+
+module zoo ~lang rhombus:
+  export:
+    tiger
+  def tiger = "Tony"
+ 
+import self!zoo open
+ 
+println(tiger)
+
+module extras:
+  export:
+    show
+
+module main:
+  print_cake(10)
