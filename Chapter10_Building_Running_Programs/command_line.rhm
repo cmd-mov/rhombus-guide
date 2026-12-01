@@ -1,0 +1,19 @@
+#lang rhombus
+
+import:
+  rhombus/cmdline open
+ 
+def config:
+  parse:
+    flag "--channel" name
+    flag "--volume" (n :: String.to_int):
+      ~init: { #'volume: -20 }
+      ~alias: "-v"
+    multi:
+      flag "++louder":
+        state[#'volume] := state[#'volume] + 1
+      flag "--quieter":
+        state[#'volume] := state[#'volume] - 1
+ 
+println(@str{Listen to @(config.get(#'channel, "unknown"))
+             at volume @(config[#'volume]).})

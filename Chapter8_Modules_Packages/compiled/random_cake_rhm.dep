@@ -1,0 +1,1 @@
+("9.3" ta6le ("149ed1f45114d58821a0197d9fee63053c9ce610" . "a682eae9c129a38b36fc45c436bd10b6ef1a95d3") #"/home/cmd/Education/rhombus-guide/Chapter8_Modules_Packages/cake.rhm" (collects #"racket" #"base.rkt") (collects #"racket" #"runtime-config.rkt") (collects #"rhombus" #"main.rhm") (collects #"rhombus" #"main.rkt") (collects #"rhombus" #"runtime-config.rkt"))

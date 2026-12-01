@@ -12,3 +12,6 @@ fun print_cake(n :: Int):
  
 fun layer(pre, n, ch, post):
   println(pre ++ String.make(n, ch) ++ post)
+  
+module main:
+  print_cake(5)
